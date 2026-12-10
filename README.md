@@ -1,61 +1,26 @@
 # 🎓 Student Management System
 
-A complete Student Management System built with **Python OOP** and **Streamlit**.
+A complete Student Management System built with **Python OOP** and **Streamlit** for managing student records, academic performance, and filtering cleanly through an interactive web interface.
 
-Live App: https://student-management-system-python-project.streamlit.app/
+🔗 **Live App:** https://student-managment-system-786.streamlit.app/
+
+---
 
 ## 📁 Project Structure
 
-```
+```text
 student_mgmt/
 ├── app.py                  # Main entry point
-├── requirements.txt
+├── requirements.txt        # Python dependencies
 ├── data/
-│   └── students.json       # JSON storage (auto-created)
+│   └── students.json       # JSON storage (auto-created with sample records)
 ├── models/
 │   ├── __init__.py
-│   └── student.py          # Student dataclass + validation
+│   └── student.py          # Student dataclass + field validation
 ├── services/
 │   ├── __init__.py
-│   └── student_manager.py  # CRUD + search + filter logic
+│   └── student_manager.py  # CRUD, search, and filter logic
 └── ui/
     ├── __init__.py
-    ├── components.py        # Reusable UI widgets
-    └── pages.py             # One function per page
-```
-
-## ⚙️ Setup & Run
-
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Run the app
-streamlit run app.py
-```
-
-## ✨ Features
-
-- **Dashboard** — stats cards + grade distribution chart
-- **Add Student** — validated form, auto ID generation
-- **Update Student** — select & edit any student
-- **Delete Student** — confirmation before delete
-- **Search** — search by name, email, subject, or ID
-- **Filter** — filter by grade, age range, marks range, performance
-
-## 🗄️ Storage
-
-All data is saved in `data/students.json` automatically. 8 sample students are included.
-
-## ✅ Validation Rules
-
-| Field   | Rule |
-|---------|------|
-| Name    | Min 2 chars, alphabets only |
-| Age     | 5 – 100 |
-| Grade   | A, B, C, D, or F |
-| Marks   | 0 – 100 |
-| Email   | Must contain @ and domain |
-=======
-# Student-Management-System-Project
-
+    ├── components.py       # Reusable UI widgets
+    └── pages.py            # Page views and workflows
