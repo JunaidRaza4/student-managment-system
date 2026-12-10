@@ -65,16 +65,22 @@ st.markdown(
         }
 
         div[role="radiogroup"] > label {
-            background: rgba(30, 41, 59, 0.35);
-            padding: 10px 14px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(30, 41, 59, 0.42);
+            padding: 13px 16px;
+            min-height: 48px;
+            border-radius: 13px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
             transition: all 0.2s ease;
         }
+        div[role="radiogroup"] > label p {
+            font-size: 0.98rem !important;
+            font-weight: 600 !important;
+        }
         div[role="radiogroup"] > label:hover {
-            background: linear-gradient(90deg, rgba(6, 182, 212, 0.18), rgba(59, 130, 246, 0.12));
-            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.20), rgba(59, 130, 246, 0.14));
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateX(2px);
         }
 
         .bento-card {
@@ -123,12 +129,29 @@ st.markdown(
             justify-content: space-between;
         }
 
-        .stButton > button {
-            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+        /* Larger action & form buttons across the app */
+        .stButton > button,
+        .stDownloadButton > button,
+        [data-testid="stBaseButton-primary"],
+        [data-testid="stBaseButton-secondary"] {
+            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%) !important;
             color: #FFFFFF !important;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
+            border: none !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+            font-size: 1rem !important;
+            padding: 0.72rem 1.35rem !important;
+            min-height: 48px !important;
+            box-shadow: 0 8px 20px -6px rgba(6, 182, 212, 0.45) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+        }
+        .stButton > button:hover,
+        .stDownloadButton > button:hover,
+        [data-testid="stBaseButton-primary"]:hover,
+        [data-testid="stBaseButton-secondary"]:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.07) !important;
+            box-shadow: 0 12px 24px -6px rgba(59, 130, 246, 0.55) !important;
         }
 
         [data-testid="stDataFrame"], .stForm {
@@ -194,7 +217,7 @@ def page_dashboard(manager):
         f"""
         <div style="background: linear-gradient(120deg, rgba(6,182,212,0.18) 0%, rgba(59,130,246,0.12) 55%, rgba(139,92,246,0.16) 100%);
                     border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 22px 28px;
-                    margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                    margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
             <div>
                 <span style="background: rgba(6,182,212,0.2); color: #38BDF8; padding: 4px 12px; border-radius: 999px;
                              font-size: 0.74rem; font-weight: 700;">ACADEMIC COMMAND CENTER</span>
@@ -213,9 +236,30 @@ def page_dashboard(manager):
         unsafe_allow_html=True,
     )
 
+    # Large quick-action bar right on the dashboard
+    act1, act2, act3, act4 = st.columns([1.4, 1.2, 1.2, 1.2])
+    with act1:
+        if st.button("➕ Add New Student", key="dash_add_student_btn", use_container_width=True):
+            st.session_state["nav_choice"] = "Add Student"
+            st.rerun()
+    with act2:
+        if st.button("✏️ Update Record", key="dash_update_student_btn", use_container_width=True):
+            st.session_state["nav_choice"] = "Update Student"
+            st.rerun()
+    with act3:
+        if st.button("🔍 Search Students", key="dash_search_btn", use_container_width=True):
+            st.session_state["nav_choice"] = "Search"
+            st.rerun()
+    with act4:
+        if st.button("🎛️ Filter Records", key="dash_filter_btn", use_container_width=True):
+            st.session_state["nav_choice"] = "Filter"
+            st.rerun()
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
     students = manager.list_students()
     if not students:
-        st.info("Abhi koi student record nahi hai. Sidebar se Add Student par ja kar record shamil karein.")
+        st.info("Abhi koi student record nahi hai. 'Add New Student' button par click kar ke record shamil karein.")
         return
 
     rows = [_student_to_dict(s) for s in students]
@@ -399,7 +443,7 @@ def page_dashboard(manager):
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("#### Student Directory")
 
-    search_col, filter_col, export_col = st.columns([2.5, 1.5, 1])
+    search_col, filter_col, export_col = st.columns([2.4, 1.4, 1.2])
     with search_col:
         query = st.text_input(
             "Search students",
@@ -426,7 +470,7 @@ def page_dashboard(manager):
         if pd is not None:
             csv_bytes = pd.DataFrame(filtered_rows).to_csv(index=False).encode("utf-8")
             st.download_button(
-                "Export CSV",
+                "⬇ Export CSV",
                 data=csv_bytes,
                 file_name="students_report.csv",
                 mime="text/csv",
@@ -440,6 +484,9 @@ def page_dashboard(manager):
 
 
 manager = get_manager()
+
+if "nav_choice" not in st.session_state:
+    st.session_state["nav_choice"] = "Dashboard"
 
 with st.sidebar:
     st.markdown(
@@ -475,6 +522,7 @@ with st.sidebar:
             "Search",
             "Filter",
         ],
+        key="nav_choice",
         label_visibility="collapsed",
     )
 
