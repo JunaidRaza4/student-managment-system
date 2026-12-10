@@ -44,7 +44,7 @@ st.set_page_config(
     page_title="SMS Pro | Student Management System",
     page_icon="🎓",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
@@ -59,14 +59,22 @@ st.markdown(
         .stApp {
             background-color: #060913;
             background-image:
-                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 45%),
-                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 45%),
-                radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.10) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.16) 0px, transparent 45%),
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.16) 0px, transparent 45%),
+                radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.11) 0px, transparent 50%);
             color: #F8FAFC;
         }
 
+        .block-container {
+            max-width: 98% !important;
+            padding-top: 1.5rem !important;
+            padding-bottom: 2rem !important;
+            padding-left: 2rem !important;
+            padding-right: 2rem !important;
+        }
+
         [data-testid="stSidebar"] {
-            background: rgba(9, 13, 26, 0.95);
+            background: rgba(9, 13, 26, 0.96);
             border-right: 1px solid rgba(255, 255, 255, 0.07);
         }
         [data-testid="stSidebar"] * {
@@ -81,42 +89,38 @@ st.markdown(
             border: 1px solid rgba(255, 255, 255, 0.06);
             transition: all 0.2s ease;
         }
-        div[role="radiogroup"] > label p {
-            font-size: 0.9rem !important;
-            font-weight: 600 !important;
-        }
         div[role="radiogroup"] > label:hover {
             background: linear-gradient(90deg, rgba(6, 182, 212, 0.18), rgba(59, 130, 246, 0.12));
             border-color: rgba(56, 189, 248, 0.45);
         }
 
         .hero-banner {
-            background: linear-gradient(125deg, rgba(6, 182, 212, 0.18) 0%, rgba(30, 41, 59, 0.65) 50%, rgba(139, 92, 246, 0.16) 100%);
+            background: linear-gradient(125deg, rgba(6, 182, 212, 0.18) 0%, rgba(30, 41, 59, 0.7) 50%, rgba(139, 92, 246, 0.16) 100%);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 22px 26px;
-            margin-bottom: 16px;
+            border-radius: 22px;
+            padding: 24px 30px;
+            margin-bottom: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
-            box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.65);
+            gap: 16px;
+            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
         }
 
         .section-panel {
-            background: rgba(13, 20, 38, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 18px;
-            padding: 16px 18px;
+            background: rgba(13, 20, 38, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 18px 20px;
             height: 100%;
         }
 
         .bento-card {
             background: linear-gradient(150deg, rgba(17, 25, 46, 0.92) 0%, rgba(10, 16, 30, 0.98) 100%);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 17px;
-            padding: 18px 20px;
+            border-radius: 18px;
+            padding: 20px 22px;
             box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
             transition: transform 0.22s ease, border-color 0.22s ease;
         }
@@ -125,24 +129,24 @@ st.markdown(
             border-color: rgba(6, 182, 212, 0.48);
         }
         .bento-label {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: #94A3B8;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
         .bento-number {
-            font-size: 1.9rem;
+            font-size: 2rem;
             font-weight: 800;
             color: #FFFFFF;
-            margin: 5px 0 8px 0;
+            margin: 6px 0 8px 0;
             line-height: 1.15;
         }
         .bento-badge {
             display: inline-block;
             padding: 3px 10px;
             border-radius: 999px;
-            font-size: 0.73rem;
+            font-size: 0.74rem;
             font-weight: 600;
             background: rgba(6, 182, 212, 0.16);
             color: #38BDF8;
@@ -151,39 +155,13 @@ st.markdown(
         .performer-card {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 13px;
-            padding: 11px 14px;
-            margin-bottom: 9px;
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-        }
-
-        /* Clean, normal-sized buttons across the app */
-        .stButton > button,
-        .stDownloadButton > button,
-        [data-testid="stBaseButton-primary"],
-        [data-testid="stBaseButton-secondary"] {
-            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%) !important;
-            color: #FFFFFF !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            border-radius: 10px !important;
-            font-weight: 600 !important;
-            font-size: 0.9rem !important;
-            padding: 0.52rem 1.05rem !important;
-            min-height: 40px !important;
-            line-height: 1.25 !important;
-            box-shadow: 0 6px 16px -6px rgba(6, 182, 212, 0.45) !important;
-            transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease !important;
-        }
-        .stButton > button:hover,
-        .stDownloadButton > button:hover,
-        [data-testid="stBaseButton-primary"]:hover,
-        [data-testid="stBaseButton-secondary"]:hover {
-            transform: translateY(-1px) !important;
-            filter: brightness(1.06) !important;
-            box-shadow: 0 10px 20px -6px rgba(59, 130, 246, 0.55) !important;
         }
 
         [data-testid="stDataFrame"], .stForm {
@@ -204,13 +182,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
-
-def _go_to_page(page_name: str):
-    """Safely schedule navigation before radio widget renders on next run."""
-    if page_name in NAV_OPTIONS:
-        st.session_state["_pending_nav"] = page_name
-        st.rerun()
 
 
 def _student_to_dict(student):
@@ -257,45 +228,25 @@ def page_dashboard(manager):
         <div class="hero-banner">
             <div>
                 <span style="background: rgba(6,182,212,0.2); color: #38BDF8; padding: 4px 12px; border-radius: 999px;
-                             font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;">ACADEMIC COMMAND CENTER</span>
-                <h1 style="margin: 8px 0 4px 0; font-size: 1.85rem;">Student Analytics Dashboard</h1>
-                <p style="margin: 0; color: #94A3B8; font-size: 0.9rem;">
-                    Real-time enrollment metrics, subject &amp; grade distribution, and searchable student directory.
+                             font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;">FULL-SCREEN ANALYTICS OVERVIEW</span>
+                <h1 style="margin: 8px 0 4px 0; font-size: 1.95rem;">Student Management Dashboard</h1>
+                <p style="margin: 0; color: #94A3B8; font-size: 0.92rem;">
+                    Live student metrics, subject &amp; grade insights, top performers, and full student directory.
                 </p>
             </div>
-            <div style="background: rgba(15,23,42,0.72); padding: 10px 16px; border-radius: 12px;
+            <div style="background: rgba(15,23,42,0.72); padding: 11px 18px; border-radius: 12px;
                         border: 1px solid rgba(255,255,255,0.08);">
-                <div style="font-size: 0.7rem; color: #64748B; font-weight: 700;">TODAY</div>
-                <div style="font-size: 0.92rem; color: #E2E8F0; font-weight: 700;">{today_str}</div>
+                <div style="font-size: 0.7rem; color: #64748B; font-weight: 700;">DATE</div>
+                <div style="font-size: 0.94rem; color: #E2E8F0; font-weight: 700;">{today_str}</div>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # Normal-sized quick-action buttons bar
-    b1, b2, b3, b4, b5 = st.columns(5)
-    with b1:
-        if st.button("➕ Add Student", key="qa_add", use_container_width=True):
-            _go_to_page("Add Student")
-    with b2:
-        if st.button("✏️ Update Student", key="qa_update", use_container_width=True):
-            _go_to_page("Update Student")
-    with b3:
-        if st.button("🗑️ Delete Student", key="qa_delete", use_container_width=True):
-            _go_to_page("Delete Student")
-    with b4:
-        if st.button("🔍 Search", key="qa_search", use_container_width=True):
-            _go_to_page("Search")
-    with b5:
-        if st.button("🎛️ Filter", key="qa_filter", use_container_width=True):
-            _go_to_page("Filter")
-
-    st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
-
     students = manager.list_students()
     if not students:
-        st.info("Abhi koi student record nahi hai. 'Add Student' button par click kar ke naya record add karein.")
+        st.info("Abhi koi student record available nahi hai.")
         return
 
     rows = [_student_to_dict(s) for s in students]
@@ -388,9 +339,9 @@ def page_dashboard(manager):
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
 
-    col_left, col_mid, col_right = st.columns([1.1, 1.2, 0.95])
+    col_left, col_mid, col_right = st.columns([1.1, 1.25, 0.95])
 
     with col_left:
         st.markdown('<div class="section-panel">', unsafe_allow_html=True)
@@ -410,12 +361,12 @@ def page_dashboard(manager):
                 plot_bgcolor="rgba(0,0,0,0)",
                 font=dict(color="#E2E8F0", size=12),
                 margin=dict(t=12, b=12, l=8, r=8),
-                height=300,
+                height=320,
                 legend=dict(orientation="h", yanchor="bottom", y=-0.18, xanchor="center", x=0.5),
             )
             st.plotly_chart(fig, use_container_width=True)
         elif categories and pd is not None:
-            st.bar_chart(pd.Series(categories).value_counts(), height=290)
+            st.bar_chart(pd.Series(categories).value_counts(), height=310)
         else:
             st.info("Distribution data unavailable.")
         st.markdown("</div>", unsafe_allow_html=True)
@@ -425,10 +376,10 @@ def page_dashboard(manager):
         st.markdown("#### Top Marks Leaderboard")
         if valid_perf and pd is not None and px is not None:
             top_items = sorted(valid_perf, key=lambda x: x[0], reverse=True)[:8]
-            perf_df = pd.DataFrame(
-                [{"Student": x[1], perf_col.title() if perf_col else "Marks": x[0]} for x in top_items]
-            )
             metric_label = perf_col.title() if perf_col else "Marks"
+            perf_df = pd.DataFrame(
+                [{"Student": x[1], metric_label: x[0]} for x in top_items]
+            )
             fig_bar = px.bar(
                 perf_df,
                 x="Student",
@@ -442,16 +393,17 @@ def page_dashboard(manager):
                 font=dict(color="#E2E8F0", size=12),
                 coloraxis_showscale=False,
                 margin=dict(t=12, b=12, l=8, r=8),
-                height=300,
+                height=320,
                 xaxis=dict(tickangle=-25),
             )
             st.plotly_chart(fig_bar, use_container_width=True)
         elif valid_perf and pd is not None:
             top_items = sorted(valid_perf, key=lambda x: x[0], reverse=True)[:8]
+            metric_label = perf_col.title() if perf_col else "Marks"
             perf_df = pd.DataFrame(
-                [{"Student": x[1], perf_col.title() if perf_col else "Marks": x[0]} for x in top_items]
+                [{"Student": x[1], metric_label: x[0]} for x in top_items]
             ).set_index("Student")
-            st.bar_chart(perf_df, height=290)
+            st.bar_chart(perf_df, height=310)
         else:
             st.info("Performance data unavailable.")
         st.markdown("</div>", unsafe_allow_html=True)
@@ -474,8 +426,8 @@ def page_dashboard(manager):
                 f"""
                 <div class="performer-card">
                     <div>
-                        <div style="font-weight: 700; color: #F8FAFC; font-size: 0.9rem;">{rank_icon} {s_name}</div>
-                        <div style="font-size: 0.74rem; color: #94A3B8;">{s_cat}</div>
+                        <div style="font-weight: 700; color: #F8FAFC; font-size: 0.92rem;">{rank_icon} {s_name}</div>
+                        <div style="font-size: 0.75rem; color: #94A3B8;">{s_cat}</div>
                     </div>
                     <span class="bento-badge">{s_val}</span>
                 </div>
@@ -484,11 +436,11 @@ def page_dashboard(manager):
             )
         st.markdown("</div>", unsafe_allow_html=True)
 
-    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
     st.markdown('<div class="section-panel">', unsafe_allow_html=True)
     st.markdown("#### Student Directory")
 
-    search_col, filter_col, export_col = st.columns([2.4, 1.4, 1.2])
+    search_col, filter_col = st.columns([2.8, 1.4])
     with search_col:
         query = st.text_input(
             "Search students",
@@ -517,31 +469,13 @@ def page_dashboard(manager):
             r for r in filtered_rows if any(q_lower in str(v).lower() for v in r.values())
         ]
 
-    with export_col:
-        if pd is not None:
-            csv_bytes = pd.DataFrame(filtered_rows).to_csv(index=False).encode("utf-8")
-            st.download_button(
-                "⬇ Export CSV",
-                data=csv_bytes,
-                file_name="students_report.csv",
-                mime="text/csv",
-                use_container_width=True,
-                key="dash_export_csv",
-            )
-
     st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
     if pd is not None:
-        st.dataframe(pd.DataFrame(filtered_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(filtered_rows), use_container_width=True, hide_index=True, height=340)
     else:
-        st.dataframe(filtered_rows, use_container_width=True)
+        st.dataframe(filtered_rows, use_container_width=True, height=340)
     st.markdown("</div>", unsafe_allow_html=True)
 
-
-# Consume scheduled navigation BEFORE instantiating the radio widget
-if "_pending_nav" in st.session_state:
-    pending = st.session_state.pop("_pending_nav")
-    if pending in NAV_OPTIONS:
-        st.session_state["nav_choice"] = pending
 
 if "nav_choice" not in st.session_state or st.session_state["nav_choice"] not in NAV_OPTIONS:
     st.session_state["nav_choice"] = "Dashboard"
